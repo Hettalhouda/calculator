@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- رابط Font Awesome لتوفير أيقونات الشمس والقمر -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+           background-color: #bbbaba;
+            margin: 0;
+            padding: 0;
+            /* إضافة خط افتراضي للجسم إذا لم يكن موجودًا */
+            font-family: Arial, sans-serif; 
+        }
+        #calculator {
+            position: relative;
+            margin: 0 auto;
+            top: 50px;
+            border-radius: 20px;
+            width: 600px;
+            height: auto; /* تم التغيير إلى auto للسماح للمحتوى بتحديد الارتفاع */
+            background-color: white;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, .5);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease; /* إضافة انتقال للخلفية والظل */
+        }
+
+        #vv {
+          
+            height: 30px;
+            display: flex; /* استخدام flexbox للمحاذاة */
+            justify-content: space-between; /* توزيع العناصر على الأطراف */
+            align-items: center; /* محاذاة عمودية */
+            padding: 10px 20px; /* إضافة حشوة للحاوية */
+        }
+
+        #btnn {
+            padding: 5px 20px;
+            border-radius: 15px;
+            border: none;
+            font-size: 18px;
+            background-color: #EDEDED;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* لون نص الرابط داخل #btnn */
+        #btnn a {
+            color: black; 
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        #dark {
+            padding: 5px 20px;
+            border-radius: 15px; /* إضافة نصف قطر للحدود */
+            border: none; /* إزالة الحدود الافتراضية */
+            background-color: white; /* تم التصحيح: خلفية زر الوضع الليلي في الوضع الفاتح */
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+       
+
+        /* لون أيقونة الشمس في الوضع الفاتح */
+        #dark i {
+            color: rgb(252, 188, 11); /* لون الشمس */
+            font-size: 1.2em; /* حجم الأيقونة */
+            transition: color 0.3s ease; /* انتقال سلس لتغيير اللون */
+        }
+        .dark #dark i {
+	
+         color: #f0f0f0 !important; /* تجاوز النمط المضمن للوضع الليلي إذا كان موجودًا */
+        }
+         .dark #dark  {
+	
+         background-color:black !important; /* تجاوز النمط المضمن للوضع الليلي إذا كان موجودًا */
+        }
+        
+
+
+        .history #history_value {
+            height: 25px;
+            width: calc(100% - 2px); /* حساب العرض مع الأخذ في الاعتبار الهوامش */
+            margin-top: 46px;
+            margin-left: 1px;
+            margin-right: 1px;
+            text-align: right;
+            color: gray;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            background-color: transparent; /* لجعل الخلفية شفافة */
+        }
+
+        .output #output_value {
+            height: 50px;
+            width: calc(100% - 2px);
+            margin: 1px 1px;
+            padding-top: 5px;
+            text-align: right;
+            color: black;
+            font-size: 37px;
+            border: none;
+            outline: none;
+            background-color: transparent; /* لجعل الخلفية شفافة */
+        }
+
+        #copy {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px; /* إضافة حشوة للأزرار */
+        }
+
+        #btnn1 {
+            padding: 5px 20px;
+            border-radius: 15px;
+            border: none;
+            font-size: 18px;
+            color: black;
+            background-color: #EDEDED;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #btnn1:hover {
+            box-shadow: 0 4px 8px rgba(211, 47, 47, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* زر Clear */
+        .clear {
+            padding: 5px 20px;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 15px; /* إضافة نصف قطر للحدود */
+            font-size: 18px;
+            cursor: pointer; /* إضافة مؤشر اليد */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #btn_number, .btn { /* استخدام .btn أيضًا حيث تستخدمها لبعض الأزرار */
+            background-color: white;
+            color: black;
+            cursor: pointer;
+            font-family: serif;
+            font-size: 19px;
+            margin: 10px 20px;
+            width: 50px;
+            height: 30px;
+            border: none;
+            border-radius: 3px; /* إضافة نصف قطر للحدود */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #btn_operation {
+            background-color: #FAF0EF;
+            opacity: 0.9;
+            color: #FF0000;
+            cursor: pointer;
+            font-family: serif;
+            font-size: 19px;
+            margin: 10px 20px;
+            width: 55px;
+            height: 30px;
+            border: none;
+            box-shadow: 0px 1px 3px rgba(0, 0, 0, .5);
+            border-radius: 3px;
+            transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* تعديل زر المساواة ليتطابق مع أزرار العمليات */
+        #equal {
+            background-color: #FAF0EF; /* نفس خلفية btn_operation */
+            opacity: 0.9; /* نفس شفافية btn_operation */
+            color: #FF0000; /* نفس لون نص btn_operation */
+            box-shadow: 0px 1px 3px rgba(0, 0, 0, .5); /* نفس ظل btn_operation */
+            border-radius: 3px; /* نفس حواف btn_operation */
+            /* تأكد من أن هذه الخصائص موجودة لتطابق الحجم والموضع */
+            cursor: pointer;
+            font-family: serif;
+            font-size: 19px;
+            margin: 10px 20px;
+            width: 55px;
+            height: 30px;
+            border: none;
+            transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Dark Mode Styles */
+        body.dark { /* استخدام .dark بدلاً من .dark-theme لتطابق الكود السابق */
+            background-color: #333; /* لون خلفية الجسم في الوضع الليلي */
+            transition: background-color 0.3s ease;
+        }
+
+        .dark #calculator {
+            background-color: black;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, .5);
+        }
+        
+        .dark .history #history_value {
+            background-color: black;
+            color: gray;
+        }
+        
+        .dark .output #output_value {
+            color: white; 
+            background-color: black;
+        }
+        
+        .dark #copy {
+            height: 50px;
+        }
+        
+        .dark #btnn {
+            background-color: #313131;
+            color: white;
+            opacity: 0.9;
+        }
+        /* لون نص الرابط داخل #btnn في الوضع الليلي */
+        .dark #btnn a {
+            color: white;
+        }
+
+        .dark #btnn1 {
+            margin: 0 10px;
+            float: left;
+            padding: 5px 15px;
+            border-radius: 15px;
+            border: none;
+            font-size: 18px;
+            color: white;
+            background-color: #313131;
+            opacity: 0.9;
+        }
+        .dark .clear {
+            background-color: black;
+            color: white;
+        }
+        
+        .dark #btn_number, .dark .btn { 
+            background-color: black;
+            color: white;
+        }
+        .dark #btn_operation {
+            background-color:#251c1f;
+            opacity: 0.9;
+            color: #FF0000;
+        }
+
+        /* تعديل زر المساواة في الوضع الليلي ليتطابق مع أزرار العمليات */
+        .dark #equal {
+            background-color:#251c1f; /* نفس خلفية btn_operation في الوضع الليلي */
+            opacity: 0.9; /* نفس شفافية btn_operation */
+            color: #FF0000; /* نفس لون نص btn_operation في الوضع الليلي */
+            /* الظل والحواف تأتي من القاعدة الأساسية #equal */
+        }
+        /* لون أيقونة القمر في الوضع الليلي */
+     
+        
+        @media only screen and (max-width: 270px) {
+            #calculator { 
+                width:100%;
+            }
+        }
+    </style>
+</head>
+
+<body id="body">
+    <div id="calculator">
+        <div id="result">
+            <div id="vv">
+                <button id="btnn"><a href="index.html">Scientific</a></button>
+                <!-- تحديث أيقونة الشمس/القمر -->
+                <button id="dark"><i id="theme-icon" class="fas fa-sun"></i></button>
+            </div>
+            <div class="history"><input id="history_value" type="text" readonly></div>
+            <div class="output"><input id="output_value" type="text" readonly></div>
+
+            <div id="copy">
+                <button id="btnn1">Copy</button>
+                <!-- تم إزالة id="btn_operation" من زر Clear لتجنب التعارض مع الأزرار الأخرى -->
+                <button class="clear" onclick="c()">C</button>
+            </div>
+        </div>
+
+        <div id="buttons">
+            <table>
+                <tr>
+                    <td><button onclick="pow()" id="btn_operation">x²</button></td> <!-- رمز مربع -->
+                    <td><button onclick="triblr()" id="btn_operation">x³</button></td> <!-- رمز مكعب -->
+                    <td><button onclick="fact()" id="btn_operation">x!</button></td>
+                    <td><button onclick="ac()" id="btn_operation">AC</button></td>
+                    <td><button class="btn" id="btn_operation">%</button></td>
+                    <td><button class="btn" id="btn_operation">/</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="cos()" id="btn_operation">cos</button></td>
+                    <td><button onclick="sin()" id="btn_operation">sin</button></td>
+                    <td><button class="btn" id="btn_number">7</button></td>
+                    <td><button class="btn" id="btn_number">8</button></td>
+                    <td><button class="btn" id="btn_number">9</button></td>
+                    <td><button class="btn" id="btn_operation">*</button></td>
+                </tr>
+                
+                <tr>
+                    <td><button onclick="tan()" id="btn_operation">Tan</button></td>
+                    <td><button onclick="log()" id="btn_operation">Log</button></td>
+                    <td><button class="btn" id="btn_number">4</button></td>
+                    <td><button class="btn" id="btn_number">5</button></td>
+                    <td><button class="btn" id="btn_number">6</button></td>
+                    <td><button class="btn" id="btn_operation">+</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="pi()" id="btn_operation">π</button></td>
+                    <td><button onclick="sqrt()" id="btn_operation">&radic;</button></td>
+                    <td><button class="btn" id="btn_number">1</button></td>
+                    <td><button class="btn" id="btn_number">2</button></td>
+                    <td><button class="btn" id="btn_number">3</button></td>
+                    <td><button class="btn" id="btn_operation">-</button></td>
+                </tr>
+                <tr>
+                    <td><button class="btn" id="btn_operation">(</button></td>
+                    <td><button class="btn" id="btn_operation">)</button></td>
+                    <td><button class="btn" id="btn_number">.</button></td>
+                    <td><button class="btn" id="btn_number">0</button></td> 
+                    <td><button class="btn" id="btn_number">00</button></td>
+                    <!-- تم تغيير onclick لاستخدام id="equal" بشكل مباشر -->
+                    <td><button onclick="calculateResult()" id="equal">=</button></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <script src="smart.js"></script>
+   
+</body>
+</html>

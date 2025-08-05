@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title> Simple-calculator</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+	<link href='https://cdn.boxicons.com/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+	<link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+<style>
+	body {
+		background-color: #bbbaba;
+		margin: 0;
+		padding: 0;
+		font-family: 'Roboto', sans-serif;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 100vh;
+	}
+
+	#calculator {
+		border-radius: 20px;
+		width: 340px;
+		height: auto;
+		background-color: #ffffff;
+		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+		padding: 20px;
+		transition: background-color 0.3s, box-shadow 0.3s;
+	}
+
+	#vv {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 8px;
+	}
+	#btnn, #dark {
+		padding: 8px 16px;
+		border-radius: 15px;
+		border: none;
+		font-size: 20px;
+		cursor: pointer;
+		background-color: #e0e0e0;	
+	}
+	#dark {
+		background-color: white;
+	}
+
+	#btnn a {
+    color: black; /* يجعل لون نص الرابط أبيض */
+    text-decoration: none; /* لإزالة الخط السفلي الافتراضي للروابط (اختياري) */
+    }
+
+    #dark i {
+    color: rgb(252, 188, 11); /* يحافظ على لون الشمس الأصلي للوضع الفاتح */
+    transition: color 0.3s ease; /* إضافة انتقال سلس لتغيير اللون */
+    }
+
+    .dark #dark i {
+	
+    color: #f0f0f0 !important; /* تجاوز النمط المضمن للوضع الليلي إذا كان موجودًا */
+    }
+
+	.history #history_value, .output #output_value {
+		width: 100%;
+		text-align: right;
+		border: none;
+		outline: none;
+		background-color: transparent;
+		box-sizing: border-box;
+		padding: 0 10px;
+	}
+
+	.history #history_value {
+		height: 30px;
+		color: #888;
+		font-size: 18px;
+		margin-bottom: 5px;
+	}
+
+	.output #output_value {
+		height: 60px;
+		color: #333;
+		font-size: 48px;
+		font-weight: 300;
+	}
+
+	#copy {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin: 10px 0;
+	}
+	#btnn1 {
+		background-color: #e0e0e0;
+		padding: 8px 18px;
+		border-radius: 15px;
+		border: none;
+		font-size: 20px;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		box-shadow: 0 2px 5px rgba(211, 47, 47, 0.2);
+	}
+	#btnn1:hover {
+		box-shadow: 0 4px 8px rgba(211, 47, 47, 0.3);
+		transform: translateY(-1px);
+	}
+	#Clear {
+		background-color: #fcdeca;
+		color: black;
+		padding: 6px 22px;
+		border: none;
+		border-radius: 15px;
+		font-size: 22px;
+		transition: all 0.3s ease;
+		box-shadow: 0 2px 5px rgba(211, 47, 47, 0.2);
+	}
+
+	#Clear:hover {
+		background-color: #fdd2b3;
+		box-shadow: 0 4px 8px rgba(211, 47, 47, 0.3);
+		transform: translateY(-1px);
+	}
+
+	#buttons table {
+		width: 100%;
+		border-spacing: 10px;
+	}
+
+	.btn_number, .btn_operator {
+		background-color: #e7e6e6;
+		color: #333;
+		cursor: pointer;
+		font-size: 20px;
+		width: 100%;
+		height: 60px;
+		border: none;
+		border-radius: 15px;
+		transition: background-color 0.2s, box-shadow 0.2s;
+		box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+	}
+
+	.btn_operator {
+		background-color: #fcdeca;
+		color: #ff6f00;
+	}
+
+	#equal {
+		background-color: #ff6f00;
+		color: white;
+	}
+
+	.btn_number:hover {
+		background-color: #d4d4d4;
+	}
+
+	.btn_operator:hover {
+		background-color: #fdd2b3;
+	}
+
+	#equal:hover {
+		background-color: #e66000;
+	}
+
+	/* Dark Mode ---------------------------------------------------------- */
+	.dark #calculator {
+		background-color: #2d2d2d;
+		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+	}
+    .dark #btnn, .dark #dark, .dark #btnn1 {
+		background-color: #424242;
+		color: #f0f0f0;
+	}
+	.dark #dark {
+	background-color: #2d2d2d;
+    }
+	
+
+	.dark .history #history_value {
+		color: #aaa;
+	}
+
+	.dark .output #output_value {
+		color: #ffffff;
+	}
+
+	.dark .clear {
+		background-color: #5c3c3c;
+		color: #ff8a80;
+	}
+
+	.dark .btn_number, .dark .btn_operator {
+		background-color: #373737;
+		color: #f0f0f0;
+		box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+	}
+
+	.dark .btn_operator {
+		background-color: #5c4b3c;
+		color: #ffab40;
+	}
+
+	.dark #equal {
+		background-color: #ffab40;
+		color: #2d2d2d;
+	}
+
+	.dark .btn_number:hover, .dark .btn_operator:hover {
+		background-color: #4f4f4f;
+	}
+
+	.dark .btn_operator:hover {
+		background-color: #755f4a;
+	}
+
+	.dark #equal:hover {
+		background-color: #ffc46d;
+	}
+    /* Dark Mode ---------------------------------------------------------- */
+	@media only screen and (max-width: 360px) {
+		#calculator {
+			width: 100%;
+			border-radius: 0;
+			height: 100vh;
+		}
+	}
+
+</style>
+	
+</head>
+
+<body id="body" >
+  <div id="calculator">
+  	<div id="result">
+  		<div id="vv">
+  			<button id="btnn" ><a href="scientific-calculator.html">Simple</a></button>
+  		
+  		    <button id="dark" class="fa"><i id="theme-icon" class='bxr bxs-sun' ></i> </button>
+		</div>
+  		<div class="history"><input id="history_value" type="text"></div>
+  		<div class="output"><input id="output_value" type="text"></div>
+
+  		<div id="copy">
+             <button id="btnn1" >Copy</button>
+			 <span id="copy-msg" style="font-size:14px; color:rgb(14, 63, 14); display:none;">Copied!</span>
+
+            <button class="btn_operatoor"  id="Clear">C</button>
+  			
+  		 </div>
+  	</div>
+  	<div id="buttons">
+  	<table>
+		<tr>
+		    <td><button  class="btn_operator"  id="AC">AC</button></td>
+		    <td><button  class="btn_operator"  id="AGEBRE">+/-</button></td>
+			
+			<td><button  class="btn_operator"  id="%">%</button></td>
+			<td><button  class="btn_operator"  id="/">&#247;</button></td>
+		</tr>
+		<tr>
+			<td><button  class="btn_number" id="7" >7</button></td>
+			<td><button  class="btn_number" id="8" >8</button></td>
+			<td><button  class="btn_number" id="9" >9</button></td>
+			<td><button  class="btn_operator" id="*">*</button></td>
+		</tr>
+		
+		<tr>
+			<td><button  class="btn_number" id="4">4</button></td>
+			<td><button  class="btn_number" id="5">5</button></td>
+			<td><button  class="btn_number" id="6">6</button></td>
+			<td><button  class="btn_operator" id="+">+</button></td>
+		</tr>
+		<tr>
+			<td><button  class="btn_number" id="1">1</button></td>
+			<td><button  class="btn_number" id="2">2</button></td>
+			<td><button  class="btn_number" id="3">3</button></td>
+			<td><button  class="btn_operator" id="-">-</button></td>
+		  
+		</tr>
+		<tr>
+		  <td><button  class="btn_number" id=".">.</button></td>
+		  <td><button  class="btn_number" id="0">0</button></td>	
+		   <td><button  class="btn_number" id="00">00</button></td>
+		   <td ><button  class="btn_operator" id="equal">=</button></td>
+						
+		</tr>
+				</table>
+					
+
+  	</div>
+  </div>
+
+  	<script src="simple.js"></script>
+</body>
+	
+</html>
